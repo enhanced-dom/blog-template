@@ -1,5 +1,5 @@
 import { Shell, defaultTheme } from '@enhanced-dom/slides'
-import { render } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 
 import { MainView } from './views'
 import { theme as templateTheme, logo as templateLogo } from './template.theme'
@@ -17,5 +17,5 @@ export const App = () => (
   </Shell>
 )
 
-const element = document.getElementById('root')
-render(<App />, element)
+const root = createRoot(document.getElementById('root'))
+root.render(<App />)
