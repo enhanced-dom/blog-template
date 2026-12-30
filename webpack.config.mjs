@@ -2,6 +2,8 @@ import path from 'node:path'
 import { configFactory as babelConfigFactory } from '@enhanced-dom/babel'
 import webpackConfigFactory from '@enhanced-dom/webpack'
 
+const { StyleStrategy } = webpackConfigFactory.loaders
+
 export default (env = {}, argv = {}) => {
   const isProduction = argv.mode === 'production'
   const publicPath = '/'
@@ -37,7 +39,7 @@ export default (env = {}, argv = {}) => {
         {
           test: /\.pcss$/,
           use: webpackConfigFactory.loaders.styleConfigFactory({
-            extract: !embed,
+            strategy: StyleStrategy.EXTRACT,
             sourceMap: !isProduction,
             parser: 'postcss',
             typedStyles: true,
@@ -47,7 +49,7 @@ export default (env = {}, argv = {}) => {
         {
           test: /\.css$/,
           use: webpackConfigFactory.loaders.styleConfigFactory({
-            extract: !embed,
+            strategy: StyleStrategy.EXTRACT,
             sourceMap: !isProduction,
             parser: 'postcss',
             typedStyles: false,
@@ -83,7 +85,7 @@ export default (env = {}, argv = {}) => {
     ]
       .concat(isProduction ? webpackConfigFactory.plugins.terserConfigFactory({ embed: true, enableSourcemaps: false }) : [])
       .concat(env.analyzeBundle ? webpackConfigFactory.plugins.bundleAnalyzerConfigFactory() : [])
-      .concat(embed ? [] : webpackConfigFactory.plugins.cssConfigFactory()),
+      .concat(webpackConfigFactory.plugins.cssConfigFactory()),
     devServer: { historyApiFallback: true, port: 3000 },
   }
 }

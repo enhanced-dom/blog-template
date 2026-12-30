@@ -1,6 +1,6 @@
 {
   "name": "@enhanced-dom/blog-template",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Starter for a blog",
   "keywords": [],
   "repository": "https://github.com/enhanced-dom/blog-template.git",
@@ -22,13 +22,13 @@
     "serve": "serve -s dist"
   },
   "dependencies": {
-    "@enhanced-dom/slides": "^0.3.0"
+    "@enhanced-dom/slides": "^0.3.1"
   },
   "devDependencies": {
     "@enhanced-dom/babel": "^0.3.0",
-    "@enhanced-dom/claude": "^0.3.2",
-    "@enhanced-dom/lint": "^0.4.3",
-    "@enhanced-dom/webpack": "^0.5.3"
+    "@enhanced-dom/claude": "^0.3.4",
+    "@enhanced-dom/lint": "^0.4.4",
+    "@enhanced-dom/webpack": "^0.6.2"
   },
   "engines": {
     "node": ">=22.23.2",
